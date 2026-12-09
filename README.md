@@ -1,51 +1,71 @@
 # ArchitectureKit — Architecture by Experimentation
 
-Claude Code subagents that turn an architecture question into measured evidence and a recommendation. The architect frames the problem and makes the decision; agents do the discovery.
+A Claude Code plugin (`arch`) whose subagents turn an architecture question into measured evidence and a recommendation. The architect frames the problem and makes the decision; agents do the discovery.
 
 ```
-ARCHITECT: problem + constraints + measurable success criteria   (/arch-new)
-        │  Gate 0: brief passes templates/brief-rubric.md
+ARCHITECT: problem + constraints + measurable success criteria   (/arch:new)
+        │  Gate 0: brief passes the brief rubric
         ▼
-  Research ──► Design ──► [Experiment ×N, experiment mode only] ──► Validate (review)   (/arch-run)
+  Research ──► Design ──► [Experiment ×N, experiment mode only] ──► Validate (review)   (/arch:run)
                   │  Gate 1: architect approves shortlist
                   ▼
 EVIDENCE: measurements + risks + recommendation
         │  Gate 2
         ▼
-ARCHITECT: approve / reject / refine → ADR                         (/arch-decide)
+ARCHITECT: approve / reject / refine → ADR                         (/arch:decide)
 ```
+
+## Install
+Each teammate, once (needs read access to this private repo: an SSH key for GitHub, or `gh auth login && gh auth setup-git`):
+```
+/plugin marketplace add saumishr1/architecture-kit
+/plugin install arch@architecture-kit
+```
+On Claude Code 2.1.275 or later this is one step: `/plugin install arch --marketplace saumishr1/architecture-kit`.
+
+To register it for everyone working in a product repo, run `claude plugin marketplace add saumishr1/architecture-kit --scope project` there once and commit the `.claude/settings.json` it writes. Add `experiments/` to that repo's `.gitignore`.
+
+Updates: `/plugin marketplace update architecture-kit`, or turn on auto-update for the marketplace in `/plugin`.
+
+Developing the plugin itself: `claude --plugin-dir .` from this repo, then `/reload-plugins` after edits. Check with `claude plugin validate .` and `scripts/check.sh`.
+
+## Commands
+| command | does |
+|---------|------|
+| `/arch:new <name> <problem>` | create a brief and interview you until it passes the rubric |
+| `/arch:run <slug> [--auto]` | Research → Design → (Experiment) → Validate, with gates |
+| `/arch:decide <slug> approve\|reject\|refine\|deprecate "<note>"` | record the decision as an ADR |
+| `/arch:adr "<title>"` | record a decision about the repo you are in, in `docs/decisions/` |
+| `/arch:eval <case>` | run the framework on a test case with a hidden answer and score it |
 
 ## Layout
 ```
-.claude/agents/     arch-research, arch-design, arch-experiment, arch-validate
-.claude/commands/   arch-new, arch-run, arch-decide, arch-eval, arch-adr
-.claude/skills/     evidence-grading, quality-attribute-scenarios, atam-review, system-design-checklist,
-                    architecture-red-flags, c4-diagrams, architecture-decision-records
-.claude/rules/      evidence, governance (always on); experiments (scoped to experiments/**)
-templates/          brief.md, brief-rubric.md, evidence.md, adr.md (MADR 4.0), adr-index.md, risk-register.md, traceability.md
-experiments/<NNN-name>/        (local only, git-ignored)
-    brief.md  log.md  research.md  design.md
-    runs/<experiment-id>/{run.sh, raw/, result.md}
-    validation/review.md  evidence.md  adr.md
-docs/decisions/     ADRs for the framework itself (MADR 4.0)
+.claude-plugin/     plugin.json (name: arch), marketplace.json
+agents/             research, design, experiment, validate        → arch:research, …
+skills/             commands: new, run, decide, adr, eval          → /arch:new, …
+                    knowledge: ground-rules, evidence-grading, quality-attribute-scenarios, atam-review,
+                    system-design-checklist, architecture-red-flags, c4-diagrams, architecture-decision-records
+hooks/hooks.json    guard: blocks reads of eval answers (expected.md) outside /arch:eval scoring
+templates/          brief, brief-rubric, evidence, adr (MADR 4.0), adr-index, risk-register, traceability
+docs/decisions/     ADRs for this framework
 examples/           sample brief (Kafka event backbone)
-evals/cases/<case>/ brief.md + hidden expected.md (test set for the framework)
-scripts/check.sh    structural check
+evals/cases/<case>/ brief.md + hidden expected.md
+scripts/            check.sh, guard-expected.sh
+experiments/<NNN-name>/   created in the project you run it in; local only, git-ignored
 ```
 
 ## Usage
-1. Open the repo in Claude Code.
-2. `/arch-new event-backbone Choose the event backbone for order and billing events: Kafka, RabbitMQ or SQS/SNS` — creates `experiments/001-event-backbone/` and interviews you until the brief passes the rubric. A finished sample brief is in [examples/event-backbone/brief.md](examples/event-backbone/brief.md).
-3. `/arch-run 001-event-backbone` → review the shortlist → `/arch-run 001-event-backbone` again.
-4. `/arch-decide 001-event-backbone approve "Kafka in KRaft mode; confirm S1/S2 with a POC later"` → writes `adr.md` and reports time to decision.
+1. `/arch:new event-backbone Choose the event backbone for order and billing events: Kafka, RabbitMQ or SQS/SNS` creates `experiments/001-event-backbone/` and interviews you until the brief passes the rubric. A finished sample brief is in [examples/event-backbone/brief.md](examples/event-backbone/brief.md).
+2. `/arch:run 001-event-backbone` → review the shortlist → `/arch:run 001-event-backbone` again.
+3. `/arch:decide 001-event-backbone approve "Kafka in KRaft mode; confirm S1/S2 with a POC later"` writes `adr.md` and reports time to decision.
 
 ## Building blocks
 | block | where | role |
 |-------|-------|------|
-| Agents | `.claude/agents/` | one role and process per stage; preload the skills they need |
-| Commands | `.claude/commands/` | orchestration and architect gates |
-| Skills | `.claude/skills/` | reusable architecture knowledge, one practice each |
-| Rules | `.claude/rules/` | always-on constraints |
+| Agents | `agents/` | one role and process per stage; preload the skills they need |
+| Command skills | `skills/{new,run,decide,adr,eval}` | orchestration and architect gates; run only when you type them |
+| Knowledge skills | `skills/<practice>/` | reusable architecture knowledge, one practice each; `ground-rules` is preloaded into every agent |
+| Hooks | `hooks/hooks.json` | rules that must always hold |
 | Templates | `templates/` | artefact formats |
 
 ## Modes
@@ -53,10 +73,10 @@ scripts/check.sh    structural check
 - **experiment**: Experiment agents run bounded POCs; Validate also reproduces them.
 
 ## Framework decisions
-Every call that shapes this framework is an ADR in [docs/decisions/](docs/decisions/README.md). Record new ones with `/arch-adr "<title>"`.
+Every call that shapes this framework is an ADR in [docs/decisions/](docs/decisions/README.md). Record new ones with `/arch:adr "<title>"`.
 
 ## Evaluating the framework
-`/arch-eval <case>` runs the pipeline on a case with a known outcome and scores it (option recall, risk recall, citation accuracy, overclaiming, traceability gaps, time vs baseline). Subagents are denied Read on `expected.md`. Results stay local in `experiments/`.
+`/arch:eval <case>` runs the pipeline on a case with a known outcome and scores it (option recall, risk recall, citation accuracy, overclaiming, traceability gaps, time vs baseline). A hook blocks any read of `expected.md` outside the scoring step. Results stay local in `experiments/`.
 
 ## Rules
 - Every claim carries an evidence label: **Direct**, **Indirect** or **None**.

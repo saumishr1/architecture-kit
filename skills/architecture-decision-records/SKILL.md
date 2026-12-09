@@ -5,7 +5,7 @@ description: Writing and maintaining ADRs in MADR 4.0 format with lifecycle and 
 
 # Architecture decision records
 
-Format: MADR 4.0 (https://adr.github.io/madr). Template: `templates/adr.md`.
+Format: MADR 4.0 (https://adr.github.io/madr). Template: `${CLAUDE_PLUGIN_ROOT}/templates/adr.md`.
 
 ## Where
 - Decisions about this framework: `docs/decisions/NNNN-kebab-title.md`, index in `docs/decisions/README.md`.

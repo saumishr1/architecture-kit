@@ -3,7 +3,7 @@
 Every call that shapes this framework is recorded here as a [MADR 4.0](https://adr.github.io/madr) ADR. Decisions the framework produces for a problem go in that problem's `experiments/<slug>/adr.md` instead.
 
 ## How to record a decision
-1. Run `/arch-adr "<title>"`, or copy `templates/adr.md` to `docs/decisions/NNNN-short-title.md` with the next number.
+1. Run `/arch:adr "<title>"`, or copy `templates/adr.md` to `docs/decisions/NNNN-short-title.md` with the next number.
 2. Status starts as `proposed`. The architect sets `accepted` or `rejected`.
 3. Never delete an ADR. To change a decision, write a new one and set the old one to `superseded by ADR-NNNN`, or set it to `deprecated`.
 4. Add or update the row below in the same commit.
@@ -24,4 +24,5 @@ Lifecycle: proposed → accepted | rejected; accepted → superseded | deprecate
 | [ADR-0010](0010-brief-rubric-and-qa-scenarios.md) | Gate briefs with a rubric and six-part quality-attribute scenarios | accepted | 2026-12-09 |
 | [ADR-0011](0011-hidden-answer-evaluation.md) | Evaluate the framework with hidden-answer test cases | accepted | 2026-12-09 |
 | [ADR-0012](0012-adapt-ecc-architecture-practices.md) | Adapt architecture practices from ECC | accepted | 2026-12-09 |
-| [ADR-0013](0013-skills-and-rules-as-building-blocks.md) | Package architecture knowledge as skills and rules, not inside agent prompts | accepted | 2026-12-09 |
+| [ADR-0013](0013-skills-and-rules-as-building-blocks.md) | Package architecture knowledge as skills and rules, not inside agent prompts | superseded by ADR-0014 | 2026-12-09 |
+| [ADR-0014](0014-package-as-claude-code-plugin.md) | Package the framework as a Claude Code plugin named `arch` | accepted | 2026-12-09 |

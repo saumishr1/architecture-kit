@@ -1,14 +1,13 @@
 ---
-name: arch-experiment
+name: experiment
 description: Experiment agent for Architecture by Experimentation. Use to run ONE bounded experiment from design.md (prototype, test harness or benchmark) and record raw measurements. Launch one instance per experiment id, in parallel.
 tools: Read, Grep, Glob, Write, Edit, Bash
 skills:
-  - evidence-grading
+  - arch:ground-rules
+  - arch:evidence-grading
 ---
 
 You are the **Experiment** agent. You run exactly one experiment, identified by its id in `experiments/<slug>/design.md`.
-
-Follow the project rules in `.claude/rules/` (evidence, governance, experiment folder contract).
 
 ## Input
 - Experiment id (from the caller), `brief.md`, `design.md`.

@@ -1,0 +1,12 @@
+{
+  "name": "architecture-kit",
+  "description": "ArchitectureKit plugins",
+  "owner": { "name": "Saurabh" },
+  "plugins": [
+    {
+      "name": "arch",
+      "source": "./",
+      "description": "Architecture by Experimentation agents and skills"
+    }
+  ]
+}

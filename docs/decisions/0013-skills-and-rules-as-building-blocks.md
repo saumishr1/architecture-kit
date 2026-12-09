@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0014
 date: 2026-12-09
 decision-makers: Saurabh
 ---
