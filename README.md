@@ -1,0 +1,47 @@
+# ArchitectureKit — Architecture by Experimentation
+
+Claude Code subagents that turn an architecture question into measured evidence and a recommendation. The architect frames the problem and makes the decision; agents do the discovery.
+
+```
+ARCHITECT: problem + constraints + measurable success criteria   (/arch-new)
+        │  Gate 0: brief passes templates/brief-rubric.md
+        ▼
+  Research ──► Design ──► [Experiment ×N, experiment mode only] ──► Validate (review)   (/arch-run)
+                  │  Gate 1: architect approves shortlist
+                  ▼
+EVIDENCE: measurements + risks + recommendation
+        │  Gate 2
+        ▼
+ARCHITECT: approve / reject / refine → ADR                         (/arch-decide)
+```
+
+## Layout
+```
+.claude/agents/     arch-research, arch-design, arch-experiment, arch-validate
+.claude/commands/   arch-new, arch-run, arch-decide
+templates/          brief.md, brief-rubric.md, evidence.md, adr.md
+experiments/<NNN-name>/        (local only, git-ignored)
+    brief.md  log.md  research.md  design.md
+    runs/<experiment-id>/{run.sh, raw/, result.md}
+    validation/review.md  evidence.md  adr.md
+examples/           sample brief (Kafka event backbone)
+scripts/check.sh    structural check
+```
+
+## Usage
+1. Open the repo in Claude Code.
+2. `/arch-new event-backbone Choose the event backbone for order and billing events: Kafka, RabbitMQ or SQS/SNS` — creates `experiments/001-event-backbone/` and interviews you until the brief passes the rubric. A finished sample brief is in [examples/event-backbone/brief.md](examples/event-backbone/brief.md).
+3. `/arch-run 001-event-backbone` → review the shortlist → `/arch-run 001-event-backbone` again.
+4. `/arch-decide 001-event-backbone approve "Kafka in KRaft mode; confirm S1/S2 with a POC later"` → writes `adr.md` and reports time to decision.
+
+## Modes
+- **paper-study** (default): no experiments. Validate reviews the evidence chain; criteria that need a POC stay `Unproven` and come with a proposed experiment.
+- **experiment**: Experiment agents run bounded POCs; Validate also reproduces them.
+
+## Rules
+- Every claim carries an evidence label: **Direct**, **Indirect** or **None**.
+- Experiments run only in isolated environments named in the brief.
+- Validate traces every claim (C/H/S/F/O/X ids), spot-checks cited sources and red-teams the recommendation; in experiment mode it also re-runs every `run.sh`.
+- Pilot metric is time to validated decision (`log.md`), not number of POCs.
+
+`experiments/` is local working state and is git-ignored. Only the framework is versioned.
