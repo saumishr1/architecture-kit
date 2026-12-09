@@ -1,19 +1,46 @@
 # ArchitectureKit — Architecture by Experimentation
 
-A Claude Code plugin (`arch`) whose subagents turn an architecture question into measured evidence and a recommendation. The architect frames the problem and makes the decision; agents do the discovery.
+A Claude Code plugin (`arch`) that turns an architecture question into cited evidence, risks and a recommendation. The architect frames the problem and makes the decision; agents do the discovery. Built on SEI quality-attribute scenarios, ATAM-style analysis, the C4 model, ISO/IEC 25010 attribute names and MADR decision records.
 
 ```
-ARCHITECT: problem + constraints + measurable success criteria   (/arch:new)
-        │  Gate 0: brief passes the brief rubric
+ARCHITECT: problem + constraints + weighted quality scenarios            /arch:new
+        │  Gate 0: brief passes the rubric
         ▼
-  Research ──► Design ──► [Experiment ×N, experiment mode only] ──► Validate (review)   (/arch:run)
-                  │  Gate 1: architect approves shortlist
-                  ▼
-EVIDENCE: measurements + risks + recommendation
-        │  Gate 2
+ [Current state] ─► Research ─► Design                                    /arch:run
+        │  Gate 1: architect approves the shortlist
         ▼
-ARCHITECT: approve / reject / refine → ADR                         (/arch:decide)
+ [Experiment ×N] ─► Security review ∥ Cost model ─► Validate
+        │  Gate 2: evidence, risks, recommendation
+        ▼
+ARCHITECT: approve / reject / refine → ADR                              /arch:decide
 ```
+
+## Quick start (first experiment, on your laptop)
+Needs Claude Code with internet access. No cloud or POC environment is used in the default paper-study mode.
+
+1. **Install** (once):
+   ```
+   /plugin marketplace add saumishr1/architecture-kit
+   /plugin install arch@architecture-kit
+   ```
+   Restart Claude Code or run `/reload-plugins`. `/arch:` should now autocomplete.
+2. **Open the repo the decision is about** (or any empty folder for a greenfield question) and run:
+   ```
+   /arch:new event-backbone Choose the event backbone for order and billing events: Kafka, RabbitMQ or SQS/SNS
+   ```
+   It creates `experiments/001-event-backbone/`, adds `experiments/` to `.gitignore`, and interviews you until the brief passes the rubric (measurable criteria, weighted scenarios, deadline). Drop any specs or internal designs into `experiments/001-event-backbone/references/`. A finished example brief: [examples/event-backbone/brief.md](examples/event-backbone/brief.md).
+3. **Run**:
+   ```
+   /arch:run 001-event-backbone
+   ```
+   It stops after Design to show you the shortlist. Approve or edit `design.md`, then run the same command again to continue through security, cost and validation.
+4. **Decide**:
+   ```
+   /arch:decide 001-event-backbone approve "Kafka in KRaft mode; confirm throughput with a POC later"
+   ```
+   Writes `adr.md` and reports time to decision.
+
+What you get in `experiments/001-event-backbone/`: `research.md`, `design.md` (C4 diagrams, weighted matrix), `validation/security.md`, `validation/cost.md`, `validation/review.md`, `validation/risk-register.md`, `validation/traceability.md`, `evidence.md`, `adr.md`, and `log.md` with timings.
 
 ## Install
 Each teammate, once (needs read access to this private repo: an SSH key for GitHub, or `gh auth login && gh auth setup-git`):
@@ -41,32 +68,29 @@ Developing the plugin itself: `claude --plugin-dir .` from this repo, then `/rel
 ## Layout
 ```
 .claude-plugin/     plugin.json (name: arch), marketplace.json
-agents/             research, design, experiment, validate        → arch:research, …
+agents/             current-state, research, design, experiment,
+                    security-reviewer, cost-analyst, validate       → arch:research, …
 skills/             commands: new, run, decide, adr, eval          → /arch:new, …
                     knowledge: ground-rules, evidence-grading, quality-attribute-scenarios, atam-review,
                     system-design-checklist, architecture-red-flags, c4-diagrams, architecture-decision-records
-hooks/hooks.json    guard: blocks reads of eval answers (expected.md) outside /arch:eval scoring
-templates/          brief, brief-rubric, evidence, adr (MADR 4.0), adr-index, risk-register, traceability
+hooks/hooks.json    SessionStart check · guard on eval answers · lint of experiment artefacts
+templates/          brief, brief-rubric, current-state, research, design, result, security, cost, review,
+                    evidence, risk-register, traceability, adr (MADR 4.0), adr-index
 docs/decisions/     ADRs for this framework
 examples/           sample brief (Kafka event backbone)
 evals/cases/<case>/ brief.md + hidden expected.md
-scripts/            check.sh, guard-expected.sh
+scripts/            check.sh, guard-expected.sh, lint-artifact.sh, session-check.sh
 experiments/<NNN-name>/   created in the project you run it in; local only, git-ignored
 ```
-
-## Usage
-1. `/arch:new event-backbone Choose the event backbone for order and billing events: Kafka, RabbitMQ or SQS/SNS` creates `experiments/001-event-backbone/` and interviews you until the brief passes the rubric. A finished sample brief is in [examples/event-backbone/brief.md](examples/event-backbone/brief.md).
-2. `/arch:run 001-event-backbone` → review the shortlist → `/arch:run 001-event-backbone` again.
-3. `/arch:decide 001-event-backbone approve "Kafka in KRaft mode; confirm S1/S2 with a POC later"` writes `adr.md` and reports time to decision.
 
 ## Building blocks
 | block | where | role |
 |-------|-------|------|
-| Agents | `agents/` | one role and process per stage; preload the skills they need |
+| Agents | `agents/` | one role per stage plus security and cost specialists; each preloads the skills it needs |
 | Command skills | `skills/{new,run,decide,adr,eval}` | orchestration and architect gates; run only when you type them |
 | Knowledge skills | `skills/<practice>/` | reusable architecture knowledge, one practice each; `ground-rules` is preloaded into every agent |
-| Hooks | `hooks/hooks.json` | rules that must always hold |
-| Templates | `templates/` | artefact formats |
+| Hooks | `hooks/hooks.json` | checks that must always run: artefact lint, eval-answer guard, session check |
+| Templates | `templates/` | one format per artefact |
 
 ## Modes
 - **paper-study** (default): no experiments. Validate reviews the evidence chain; criteria that need a POC stay `Unproven` and come with a proposed experiment.

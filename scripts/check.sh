@@ -3,13 +3,13 @@
 set -u
 cd "$(dirname "$0")/.."
 fail=0
-for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json scripts/guard-expected.sh \
-         templates/brief.md templates/brief-rubric.md templates/evidence.md templates/adr.md templates/risk-register.md templates/traceability.md templates/adr-index.md \
+for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json scripts/guard-expected.sh scripts/lint-artifact.sh scripts/session-check.sh \
+         templates/brief.md templates/brief-rubric.md templates/evidence.md templates/adr.md templates/risk-register.md templates/traceability.md templates/adr-index.md templates/research.md templates/design.md templates/current-state.md templates/review.md templates/security.md templates/cost.md templates/result.md \
          docs/decisions/README.md evals/score-template.md; do
   [ -f "$f" ] || { echo "MISSING $f"; fail=1; }
 done
 # Agents: one per stage, with name/description/tools.
-for role in research design experiment validate; do
+for role in current-state research design experiment security-reviewer cost-analyst validate; do
   f="agents/$role.md"
   [ -f "$f" ] || { echo "MISSING $f"; fail=1; continue; }
   [ "$(head -1 "$f")" = "---" ] || { echo "NO FRONTMATTER $f"; fail=1; }
@@ -39,5 +39,15 @@ for f in docs/decisions/[0-9]*.md; do
   [ -f "$f" ] || continue
   grep -q "($(basename "$f"))" docs/decisions/README.md || { echo "NOT IN INDEX $f"; fail=1; }
 done
+# Every template an agent or skill names exists.
+for t in $(grep -oh 'templates/[a-z-]*\.md' agents/*.md skills/*/SKILL.md | sort -u); do
+  [ -f "$t" ] || { echo "MISSING $t (referenced)"; fail=1; }
+done
+# Every agent the run skill launches exists.
+for a in $(grep -o 'arch:[a-z-]*' skills/run/SKILL.md | sed 's/arch://' | sort -u); do
+  [ -f "agents/$a.md" ] || [ "$a" = run ] || [ "$a" = decide ] || { echo "run launches missing agent $a"; fail=1; }
+done
+# Hook scripts are executable and pass a syntax check.
+for s in scripts/*.sh; do [ -x "$s" ] && bash -n "$s" || { echo "BAD SCRIPT $s"; fail=1; }; done
 [ $fail -eq 0 ] && echo "check: OK" || echo "check: FAILED"
 exit $fail

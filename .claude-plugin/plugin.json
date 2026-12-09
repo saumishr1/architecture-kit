@@ -1,6 +1,6 @@
 {
   "name": "arch",
   "displayName": "ArchitectureKit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Architecture by Experimentation: Research, Design, Experiment and Validate agents that turn an architecture question into evidence and a recommendation the architect decides on."
 }

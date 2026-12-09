@@ -28,10 +28,13 @@ Full register: [validation/risk-register.md](./validation/risk-register.md)
 | id | risk | option | score | mitigation |
 |----|------|--------|-------|------------|
 
-## Security notes (STRIDE)
+## Security summary
+<Highest-severity SR finding per option. Full review: [validation/security.md](./validation/security.md)>
 
-## Cost model
-<Formula, inputs, assumptions.>
+## Cost summary
+| option | monthly 1× | monthly 10× | 3-year TCO | most sensitive assumption |
+|--------|-----------|-------------|-----------|---------------------------|
+Full model: [validation/cost.md](./validation/cost.md)
 
 ## Remaining unknowns
 <What was not proven, and the next experiment (X id) that would prove it.>

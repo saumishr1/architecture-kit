@@ -34,6 +34,9 @@ Six-part scenarios (SEI). Weight = business importance: H, M or L. Design scores
 |----|-----------|-------------------|-------------|----------|----------|------------------|--------|
 | QA1 | <performance> | <peak traffic → 3× normal load> | <normal operation> | <whole system> | <processes all events> | <p99 < 50 ms, no loss> | H |
 
+## References
+<Documents the agents may use, placed in `experiments/<slug>/references/` (specs, vendor docs, internal designs, benchmark reports). Optional; the architect's material outranks web sources.>
+
 ## Out of scope
 - 
 

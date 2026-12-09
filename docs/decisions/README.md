@@ -26,3 +26,6 @@ Lifecycle: proposed → accepted | rejected; accepted → superseded | deprecate
 | [ADR-0012](0012-adapt-ecc-architecture-practices.md) | Adapt architecture practices from ECC | accepted | 2026-12-09 |
 | [ADR-0013](0013-skills-and-rules-as-building-blocks.md) | Package architecture knowledge as skills and rules, not inside agent prompts | superseded by ADR-0014 | 2026-12-09 |
 | [ADR-0014](0014-package-as-claude-code-plugin.md) | Package the framework as a Claude Code plugin named `arch` | accepted | 2026-12-09 |
+| [ADR-0015](0015-specialist-agents.md) | Add current-state, security and cost specialist agents | proposed | 2026-12-09 |
+| [ADR-0016](0016-stage-templates-and-lint-hook.md) | One template per artefact, checked by a lint hook | proposed | 2026-12-09 |
+| [ADR-0017](0017-research-sources.md) | Research from the architect's references, the web and repository metadata | proposed | 2026-12-09 |
