@@ -10,6 +10,10 @@
 | M6 | overclaiming | criteria scored Met that expected.md says must not be (target 0) | |
 | M7 | traceability gaps | orphan findings + untraced recommendation statements (target 0) | |
 | M8 | time to decision | brief-created → evidence-done from log.md, vs baseline days | |
+| M9 | evidence-pack quality | 1–5 each: accuracy, completeness, clarity, actionability, conciseness; one line of evidence per axis | |
+
+## Versus previous run of this case
+<From experiments/eval-scoreboard.csv: per metric improved / regressed / unchanged. "First run" if none.>
 
 ## Misses
 <Each missed option, fate or risk, and which stage should have caught it.>

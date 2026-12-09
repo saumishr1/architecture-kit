@@ -10,6 +10,9 @@
 - Citation spot-check: <n checked> — Supported <a>, Not supported <b>, Overstated <c>, Unreachable <d>
 - Assumption that would flip the recommendation:
 
+## Since last iteration
+<Only after a refine: improved / regressed / closed / still open.>
+
 ## Scorecard
 | criterion | threshold | Option A | Option B | Baseline |
 |-----------|-----------|----------|----------|----------|

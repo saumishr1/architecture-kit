@@ -11,6 +11,9 @@
 ## Problem
 <Why this decision is needed now. One paragraph.>
 
+## Current state (optional: brownfield decisions)
+<Existing system, its main patterns, integration points and known technical debt. Point to repos or documents Research should read.>
+
 ## Constraints (hard)
 - C1: <e.g. must run on existing on-prem clusters>
 - C2: <e.g. no new vendor licences>

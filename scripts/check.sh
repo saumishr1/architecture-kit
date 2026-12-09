@@ -3,7 +3,7 @@
 set -u
 cd "$(dirname "$0")/.."
 fail=0
-for f in templates/brief.md templates/brief-rubric.md templates/evidence.md templates/adr.md templates/risk-register.md templates/traceability.md \
+for f in templates/brief.md templates/brief-rubric.md templates/evidence.md templates/adr.md templates/risk-register.md templates/traceability.md templates/adr-index.md \
          .claude/commands/arch-new.md .claude/commands/arch-run.md .claude/commands/arch-decide.md .claude/commands/arch-eval.md evals/score-template.md; do
   [ -f "$f" ] || { echo "MISSING $f"; fail=1; }
 done

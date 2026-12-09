@@ -17,6 +17,7 @@ Report each check as `PASS`, `FAIL: <reason>` or `N/A: <reason>`.
 | B10 | should | **Out of scope** lists at least one item. |
 | B11 | should | In `paper-study` mode, each criterion says what non-experimental evidence could support it (spec, benchmark, case study, vendor data). Criteria that only a POC can settle are marked `POC-only`. |
 | B12 | should | Thresholds come from a stated source (SLA, current baseline, contract, standard), not intuition. |
+| B13 | should | For a decision that changes an existing system, **Current state** is filled in and points to repos or documents. |
 
 ## Verdict format
 ```

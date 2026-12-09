@@ -1,5 +1,5 @@
 ---
-status: accepted | rejected | superseded by ADR-<n>
+status: proposed | accepted | rejected | deprecated | superseded by ADR-<n>
 date: <YYYY-MM-DD>
 decision-makers: <architect>
 consulted: <who was consulted>
@@ -7,7 +7,7 @@ informed: <who is told>
 ---
 <!-- MADR 4.0 structure (https://adr.github.io/madr). Use only facts from evidence.md and the architect's note. -->
 
-# <Short title: the problem and the chosen solution>
+# ADR-<NNNN>: <Short title: the problem and the chosen solution>
 
 ## Context and Problem Statement
 <From the brief's Decision and Problem sections. Link: [brief](./brief.md).>

@@ -19,7 +19,7 @@ ARCHITECT: approve / reject / refine → ADR                         (/arch-deci
 ```
 .claude/agents/     arch-research, arch-design, arch-experiment, arch-validate
 .claude/commands/   arch-new, arch-run, arch-decide, arch-eval
-templates/          brief.md, brief-rubric.md, evidence.md, adr.md (MADR 4.0), risk-register.md, traceability.md
+templates/          brief.md, brief-rubric.md, evidence.md, adr.md (MADR 4.0), adr-index.md, risk-register.md, traceability.md
 experiments/<NNN-name>/        (local only, git-ignored)
     brief.md  log.md  research.md  design.md
     runs/<experiment-id>/{run.sh, raw/, result.md}
@@ -49,3 +49,6 @@ scripts/check.sh    structural check
 - Pilot metric is time to validated decision (`log.md`), not number of POCs.
 
 `experiments/` is local working state and is git-ignored. Only the framework is versioned.
+
+## Acknowledgements
+Some agent guidance is adapted from [ECC](https://github.com/affaan-m/ECC) (MIT licence, © 2026 Affaan Mustafa): untrusted-content handling, current-state analysis, the system design completeness checklist, growth horizons, architecture red flags, the ADR lifecycle and index, iteration-to-iteration feedback, and the five-axis output rubric. Wording is our own.
