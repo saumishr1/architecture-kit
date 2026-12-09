@@ -33,6 +33,15 @@ Order and billing services exchange events over point-to-point REST calls. Peak 
 | S5 | H3, C3 | routine operations (upgrade, broker replacement, rebalancing) | each documented and doable without vendor support | documentation plus case studies | team size |
 | S6 | C1 | runs self-hosted | yes/no | product documentation | data-centre policy |
 
+## Quality-attribute scenarios
+| id | attribute | source → stimulus | environment | artifact | response | response measure | weight |
+|----|-----------|-------------------|-------------|----------|----------|------------------|--------|
+| QA1 | performance | order service → 3× peak burst (48,000 msg/s) for 10 min | normal operation | backbone | accepts and delivers all events | p99 publish < 50 ms, zero loss | H |
+| QA2 | availability | infrastructure → one broker node fails | peak load | backbone cluster | fails over without manual action | no acknowledged message lost; producers recover < 30 s | H |
+| QA3 | modifiability | product team → adds a new consumer (analytics) | development | event topics | consumes history without producer changes | new consumer live in < 1 day, replays 7 days | M |
+| QA4 | operability | platform team → rolling version upgrade | business hours | cluster | upgrades without downtime | zero consumer-visible outage; < 4 engineer-hours | M |
+| QA5 | cost | finance → annual review | steady state | infrastructure + people | stays within budget | ≤ current REST integration run cost + 20% | L |
+
 ## Out of scope
 - Schema registry and event schema governance.
 - Migrating existing REST integrations.

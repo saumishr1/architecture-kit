@@ -25,6 +25,12 @@
 | S1 | H1 | | | <experiment, or in paper-study: spec / published benchmark / case study; or POC-only> | <SLA, baseline, standard> |
 | S2 | | | | | |
 
+## Quality-attribute scenarios
+Six-part scenarios (SEI). Weight = business importance: H, M or L. Design scores options against these.
+| id | attribute | source → stimulus | environment | artifact | response | response measure | weight |
+|----|-----------|-------------------|-------------|----------|----------|------------------|--------|
+| QA1 | <performance> | <peak traffic → 3× normal load> | <normal operation> | <whole system> | <processes all events> | <p99 < 50 ms, no loss> | H |
+
 ## Out of scope
 - 
 

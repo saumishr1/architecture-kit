@@ -6,7 +6,7 @@
 
 ## Review verdict
 <clean | issues found> — full review in [validation/review.md](./validation/review.md)
-- Traceability gaps:
+- Traceability gaps (see [validation/traceability.md](./validation/traceability.md)):
 - Citation spot-check: <n checked> — Supported <a>, Not supported <b>, Overstated <c>, Unreachable <d>
 - Assumption that would flip the recommendation:
 
@@ -20,9 +20,10 @@
 | experiment | status | original | reproduced | variance ok? |
 |------------|--------|----------|------------|--------------|
 
-## Risks
-| risk | option | likelihood | impact | mitigation | owner |
-|------|--------|------------|--------|------------|-------|
+## Top risks
+Full register: [validation/risk-register.md](./validation/risk-register.md)
+| id | risk | option | score | mitigation |
+|----|------|--------|-------|------------|
 
 ## Security notes (STRIDE)
 

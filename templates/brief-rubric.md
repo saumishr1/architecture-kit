@@ -13,9 +13,10 @@ Report each check as `PASS`, `FAIL: <reason>` or `N/A: <reason>`.
 | B6 | must | Every hypothesis is covered by at least one success criterion; every criterion traces to a hypothesis or constraint. |
 | B7 | must | No placeholders remain (`<…>`, `TBD`, `TODO`, `xxx`). |
 | B8 | must | **Decision deadline** is a date. |
-| B9 | should | **Out of scope** lists at least one item. |
-| B10 | should | In `paper-study` mode, each criterion says what non-experimental evidence could support it (spec, benchmark, case study, vendor data). Criteria that only a POC can settle are marked `POC-only`. |
-| B11 | should | Thresholds come from a stated source (SLA, current baseline, contract, standard), not intuition. |
+| B9 | must | At least 2 **quality-attribute scenarios** (QA1…), each with all six parts, a measurable response measure and a weight H/M/L. At least one is H. |
+| B10 | should | **Out of scope** lists at least one item. |
+| B11 | should | In `paper-study` mode, each criterion says what non-experimental evidence could support it (spec, benchmark, case study, vendor data). Criteria that only a POC can settle are marked `POC-only`. |
+| B12 | should | Thresholds come from a stated source (SLA, current baseline, contract, standard), not intuition. |
 
 ## Verdict format
 ```
