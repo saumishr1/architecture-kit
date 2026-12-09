@@ -14,7 +14,7 @@ Stages must run in order with gates, and experiments in parallel.
 * Architect must see gate output in the main conversation
 
 ## Considered Options
-* Slash commands (`/arch-run` etc.) run by the main session
+* Slash commands (`/arch:run` etc.) run by the main session
 * An orchestrator subagent
 * An external script driving Claude Code
 
@@ -26,7 +26,7 @@ Chosen option: "Slash commands run by the main session". Only the main session c
 * Bad, because orchestration logic is prose, so behaviour depends on the model following it.
 
 ### Confirmation
-`/arch-eval` runs show every stage logged in order in `log.md`.
+`/arch:eval` runs show every stage logged in order in `log.md`.
 
 ## More Information
 Subagent nesting limit: Claude Code subagent docs (Indirect, not re-checked).

@@ -21,7 +21,7 @@ The framework is being built from scratch, one call at a time. Decisions made in
 * No formal record
 
 ## Decision Outcome
-Chosen option: "MADR 4.0 files in `docs/decisions/`". MADR extends Nygard's format with decision drivers, considered options and confirmation, which match how this framework already reasons. It is the same template `/arch-decide` uses for decisions the framework produces.
+Chosen option: "MADR 4.0 files in `docs/decisions/`". MADR extends Nygard's format with decision drivers, considered options and confirmation, which match how this framework already reasons. It is the same template `/arch:decide` uses for decisions the framework produces.
 
 ### Consequences
 * Good, because every framework change has a reviewable rationale in the same PR/commit.

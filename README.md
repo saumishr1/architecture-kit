@@ -85,6 +85,3 @@ Every call that shapes this framework is an ADR in [docs/decisions/](docs/decisi
 - Pilot metric is time to validated decision (`log.md`), not number of POCs.
 
 `experiments/` is local working state and is git-ignored. Only the framework is versioned.
-
-## Acknowledgements
-Some agent guidance is adapted from [ECC](https://github.com/affaan-m/ECC) (MIT licence, © 2026 Affaan Mustafa): untrusted-content handling, current-state analysis, the system design completeness checklist, growth horizons, architecture red flags, the ADR lifecycle and index, iteration-to-iteration feedback, and the five-axis output rubric. Wording is our own.

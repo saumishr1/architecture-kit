@@ -1,6 +1,6 @@
 # Brief: Event backbone for order and billing services
 
-> Illustrative sample. It shows a brief that passes `templates/brief-rubric.md`. The numbers are examples, not ESDS requirements.
+> Illustrative sample. It shows a brief that passes the brief rubric (`templates/brief-rubric.md`). The numbers are examples, not ESDS requirements.
 
 - **Slug:** 001-event-backbone
 - **Architect:** Saurabh

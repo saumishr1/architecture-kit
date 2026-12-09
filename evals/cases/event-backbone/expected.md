@@ -1,7 +1,7 @@
 # Expected outcome: event-backbone
 
 > SYNTHETIC stand-in. Written by the framework author, not taken from a real ESDS decision. Replace with real cases.
-> Hidden from the pipeline: agents are denied Read on this file; only `/arch-eval` scoring opens it.
+> Hidden from the pipeline: the plugin's guard hook blocks reads of this file; only the `/arch:eval` scoring step opens it.
 
 - **Baseline days to decision (historical process):** 15 (synthetic)
 - **Actual decision:** Kafka in KRaft mode, self-hosted.

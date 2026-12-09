@@ -26,7 +26,7 @@ Chosen option: "Reviewer role in both modes; reproduction added in experiment mo
 * Bad, because review adds agent time and web fetches.
 
 ### Confirmation
-`/arch-eval` metrics M5 (citation accuracy) and M7 (traceability gaps).
+`/arch:eval` metrics M5 (citation accuracy) and M7 (traceability gaps).
 
 ## More Information
 ATAM: SEI technical report CMU/SEI-2000-TR-004 (Indirect, not re-checked).

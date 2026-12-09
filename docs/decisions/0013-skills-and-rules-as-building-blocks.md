@@ -29,7 +29,7 @@ Chosen option: "Skills plus rules", because it gives one file per practice that 
 * Bad, because behaviour now depends on skill preloading and rule loading working as documented.
 
 ### Confirmation
-`scripts/check.sh` fails if an agent preloads a skill that does not exist. A first `/arch-eval` run should show skill content applied (e.g. ATAM terms in review.md).
+`scripts/check.sh` fails if an agent preloads a skill that does not exist. A first `/arch:eval` run should show skill content applied (e.g. ATAM terms in review.md).
 
 ## More Information
 - Subagent `skills` field injects full skill content at startup: https://code.claude.com/docs/en/sub-agents.md (Direct).

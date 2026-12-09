@@ -25,4 +25,4 @@ Chosen option: "Paper-study default, experiment mode opt-in". The pipeline must 
 * Bad, because paper-study recommendations carry lower confidence on performance criteria.
 
 ### Confirmation
-Validate never scores a criterion Met in paper-study mode without Direct evidence (`/arch-eval` metric M6).
+Validate never scores a criterion Met in paper-study mode without Direct evidence (`/arch:eval` metric M6).

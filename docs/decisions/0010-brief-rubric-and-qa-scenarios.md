@@ -25,7 +25,7 @@ Chosen option: "Written rubric plus weighted six-part scenarios". Design scores 
 * Bad, because writing a passing brief takes longer.
 
 ### Confirmation
-`/arch-new` interview ends only when all must checks pass.
+`/arch:new` interview ends only when all must checks pass.
 
 ## More Information
 Quality-attribute scenarios: Bass, Clements, Kazman, *Software Architecture in Practice* (Indirect, not re-checked).

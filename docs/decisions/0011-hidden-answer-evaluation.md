@@ -14,11 +14,11 @@ Maturing the framework needs a way to tell better from worse. Saurabh chose to b
 * Prevent answer leakage to agents
 
 ## Considered Options
-* `/arch-eval` cases with hidden `expected.md` and metrics M1–M9
+* `/arch:eval` cases with hidden `expected.md` and metrics M1–M9
 * Manual review of runs
 
 ## Decision Outcome
-Chosen option: "`/arch-eval` with hidden answers". Repeatable scoring shows whether a framework change helps. Cases are added case by case as decisions are made; the current Kafka case is synthetic.
+Chosen option: "`/arch:eval` with hidden answers". Repeatable scoring shows whether a framework change helps. Cases are added case by case as decisions are made; the current Kafka case is synthetic.
 
 ### Consequences
 * Good, because regressions between runs are visible.
