@@ -24,3 +24,4 @@ Lifecycle: proposed → accepted | rejected; accepted → superseded | deprecate
 | [ADR-0010](0010-brief-rubric-and-qa-scenarios.md) | Gate briefs with a rubric and six-part quality-attribute scenarios | accepted | 2026-12-09 |
 | [ADR-0011](0011-hidden-answer-evaluation.md) | Evaluate the framework with hidden-answer test cases | accepted | 2026-12-09 |
 | [ADR-0012](0012-adapt-ecc-architecture-practices.md) | Adapt architecture practices from ECC | accepted | 2026-12-09 |
+| [ADR-0013](0013-skills-and-rules-as-building-blocks.md) | Package architecture knowledge as skills and rules, not inside agent prompts | accepted | 2026-12-09 |

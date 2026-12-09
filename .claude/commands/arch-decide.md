@@ -5,7 +5,7 @@ argument-hint: <slug> approve|reject|refine|deprecate "<note>" [--supersedes ADR
 
 Record the architect's decision for the experiment. Arguments: $ARGUMENTS
 
-1. Read `experiments/<slug>/brief.md` and `evidence.md`.
+1. Read `experiments/<slug>/brief.md` and `evidence.md`. Follow the `architecture-decision-records` skill.
 2. Append `<UTC ISO timestamp> | decision-<approve|reject|refine> | <note>` to `log.md`.
 3. **approve / reject**: take the next number from `experiments/adr-index.md` (create it from `templates/adr-index.md` if missing) and write `experiments/<slug>/adr.md` from `templates/adr.md` (MADR 4.0), titled `ADR-NNNN: <title>`. Status accepted for approve, rejected for reject. Decision Drivers come from the brief's constraints and H-weighted scenarios; Confirmation lists the proposed experiments still Unproven. Use only facts in `evidence.md` and the architect's note; do not add new claims. Add a row to the index.
    - With `--supersedes ADR-NNNN`: set the old ADR's status to `superseded by ADR-<new>`, link both ways, and update both index rows.

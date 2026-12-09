@@ -22,6 +22,15 @@ for d in evals/cases/*/; do
   for f in brief.md expected.md; do [ -f "$d$f" ] || { echo "MISSING $d$f"; fail=1; }; done
 done
 grep -q 'evals/\*\*/expected.md' .claude/settings.json || { echo "expected.md not denied in settings"; fail=1; }
+# Every skill has a SKILL.md whose name matches its folder; every skill an agent preloads exists.
+for d in .claude/skills/*/; do
+  n=$(basename "$d")
+  sed -n '2,/^---$/p' "$d/SKILL.md" 2>/dev/null | grep -q "^name: $n$" || { echo "BAD SKILL $n"; fail=1; }
+done
+for s in $(sed -n '/^skills:/,/^[a-z-]*:\|^---$/p' .claude/agents/*.md | grep '^  - ' | sed 's/^  - //' | sort -u); do
+  [ -f ".claude/skills/$s/SKILL.md" ] || { echo "MISSING SKILL $s"; fail=1; }
+done
+for f in .claude/rules/evidence.md .claude/rules/governance.md .claude/rules/experiments.md; do [ -f "$f" ] || { echo "MISSING $f"; fail=1; }; done
 # Every framework ADR is listed in the decisions index.
 for f in docs/decisions/[0-9]*.md; do
   [ -f "$f" ] || continue
