@@ -4,7 +4,7 @@ set -u
 cd "$(dirname "$0")/.."
 fail=0
 for f in templates/brief.md templates/brief-rubric.md templates/evidence.md templates/adr.md templates/risk-register.md templates/traceability.md templates/adr-index.md \
-         .claude/commands/arch-new.md .claude/commands/arch-run.md .claude/commands/arch-decide.md .claude/commands/arch-eval.md evals/score-template.md; do
+         .claude/commands/arch-new.md .claude/commands/arch-run.md .claude/commands/arch-decide.md .claude/commands/arch-eval.md .claude/commands/arch-adr.md docs/decisions/README.md evals/score-template.md; do
   [ -f "$f" ] || { echo "MISSING $f"; fail=1; }
 done
 for role in research design experiment validate; do
@@ -22,6 +22,11 @@ for d in evals/cases/*/; do
   for f in brief.md expected.md; do [ -f "$d$f" ] || { echo "MISSING $d$f"; fail=1; }; done
 done
 grep -q 'evals/\*\*/expected.md' .claude/settings.json || { echo "expected.md not denied in settings"; fail=1; }
+# Every framework ADR is listed in the decisions index.
+for f in docs/decisions/[0-9]*.md; do
+  [ -f "$f" ] || continue
+  grep -q "($(basename "$f"))" docs/decisions/README.md || { echo "NOT IN INDEX $f"; fail=1; }
+done
 # Every experiment folder needs a brief and a log.
 for d in experiments/*/; do
   [ -d "$d" ] || continue

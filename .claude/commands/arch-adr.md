@@ -1,0 +1,12 @@
+---
+description: Record a decision about the framework itself as a MADR ADR in docs/decisions/
+argument-hint: "<decision title>" [context]
+---
+
+Record a framework decision. Arguments: $ARGUMENTS
+
+1. Read `docs/decisions/README.md`. The new number is the highest existing ADR number + 1, zero-padded to 4 digits.
+2. Check whether an existing ADR already covers this decision. If so, say which and ask whether this supersedes it.
+3. Draft `docs/decisions/NNNN-<kebab-title>.md` from `templates/adr.md` with `status: proposed`, today's date and the architect as decision-maker. Fill Context, Decision Drivers, at least two Considered Options and Consequences from the conversation and arguments. Label any cited fact Direct / Indirect / None with its source. Do not invent rationale: ask for anything missing, in one batch.
+4. Add the row to the index table in `docs/decisions/README.md`.
+5. Show the draft and ask the architect to accept, reject or edit. On their answer set the status. If it supersedes an earlier ADR, set that ADR to `superseded by ADR-NNNN` and update both index rows.

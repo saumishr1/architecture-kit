@@ -18,12 +18,13 @@ ARCHITECT: approve / reject / refine → ADR                         (/arch-deci
 ## Layout
 ```
 .claude/agents/     arch-research, arch-design, arch-experiment, arch-validate
-.claude/commands/   arch-new, arch-run, arch-decide, arch-eval
+.claude/commands/   arch-new, arch-run, arch-decide, arch-eval, arch-adr
 templates/          brief.md, brief-rubric.md, evidence.md, adr.md (MADR 4.0), adr-index.md, risk-register.md, traceability.md
 experiments/<NNN-name>/        (local only, git-ignored)
     brief.md  log.md  research.md  design.md
     runs/<experiment-id>/{run.sh, raw/, result.md}
     validation/review.md  evidence.md  adr.md
+docs/decisions/     ADRs for the framework itself (MADR 4.0)
 examples/           sample brief (Kafka event backbone)
 evals/cases/<case>/ brief.md + hidden expected.md (test set for the framework)
 scripts/check.sh    structural check
@@ -38,6 +39,9 @@ scripts/check.sh    structural check
 ## Modes
 - **paper-study** (default): no experiments. Validate reviews the evidence chain; criteria that need a POC stay `Unproven` and come with a proposed experiment.
 - **experiment**: Experiment agents run bounded POCs; Validate also reproduces them.
+
+## Framework decisions
+Every call that shapes this framework is an ADR in [docs/decisions/](docs/decisions/README.md). Record new ones with `/arch-adr "<title>"`.
 
 ## Evaluating the framework
 `/arch-eval <case>` runs the pipeline on a case with a known outcome and scores it (option recall, risk recall, citation accuracy, overclaiming, traceability gaps, time vs baseline). Subagents are denied Read on `expected.md`. Results stay local in `experiments/`.
